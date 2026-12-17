@@ -12,6 +12,16 @@ the notes of the version's GitHub Release.
 
 ### Added
 
-- First version of the FortisBC integration, created from the Gladys JavaScript template.
+- FortisBC gas and electricity devices (daily consumption in kWh and cost), read from the FortisBC portal (cloud, Canada).
+- Scene triggers `new_reading` and `high_consumption`, scene action `refresh_usage`, dashboard widget `energy_status`, and a "Test the connection" button.
+- Manifest texts and documentation in English, French, German and Spanish; new cover image.
+
+### Changed
+
+- The SDK is already at its latest version (0.16.1).
+
+### Removed
+
+- The template's demo devices, weather provider, scene entries and tests.
 
 [Unreleased]: https://github.com/gboulvin/gladys-fortisbc/commits/main

@@ -1,21 +1,26 @@
 # FortisBC
 
-FortisBC-Integration für Gladys Assistant.
+Gas- und Stromverbrauch Ihres FortisBC-Kontos (British Columbia).
 
 ## Installation
 
-1. Öffnen Sie in Gladys **Integrationen** und dann den Store für externe Integrationen.
-2. Suchen Sie **FortisBC** und klicken Sie auf **Installieren**.
-3. Warten Sie, bis der Container gestartet ist: Die Integration erscheint in der Liste.
+Öffnen Sie in Gladys **Integrationen** und den Store für externe Integrationen, suchen Sie **FortisBC** und klicken Sie auf **Installieren**. Warten Sie, bis der Container gestartet ist.
 
 ## Konfiguration
 
-Öffnen Sie den Reiter **Konfiguration** der Integration und füllen Sie die angeforderten Felder aus. Jedes Feld wird direkt auf dem Bildschirm erklärt. Speichern Sie: Die Integration verbindet sich und zeigt ihren Status an.
+Öffnen Sie den Tab **Konfiguration** und geben Sie E-Mail und Passwort Ihres FortisBC-Kontos sowie Ihre Kontonummer (auf der Rechnung) ein. Das Passwort wird als Geheimnis gespeichert und nie protokolliert. **Verbindung testen** prüft die Angaben. FortisBC veröffentlicht den Verbrauch einmal täglich, daher beträgt das Standardintervall eine Stunde. Legen Sie ein Tageslimit in kWh fest, um den Auslöser _Hoher Verbrauch_ zu aktivieren (0 deaktiviert ihn).
 
-## Verwendung
+## Geräte
 
-Die von der Integration gefundenen Geräte erscheinen in Gladys. Sie können sie zu Ihren Dashboards hinzufügen und in Ihren Szenen verwenden.
+Es werden zwei Geräte angelegt: **FortisBC Erdgas** und **FortisBC Strom**. Jedes liefert den Tagesverbrauch (kWh; Gas wird aus Gigajoule umgerechnet) und die Tageskosten (CAD).
 
-## Hilfe
+## Szenen und Dashboards
 
-Eine Frage oder ein Problem? Fragen Sie im [Forum der Gladys-Community](https://community.gladysassistant.com) oder eröffnen Sie ein Issue im [GitHub-Repository](https://github.com/gboulvin/gladys-fortisbc/issues).
+- Auslöser **Neue Verbrauchsablesung**: FortisBC hat einen neuen Tag veröffentlicht (Filter nach Energieart). Variablen: fuel, date, consumption_kwh, cost.
+- Auslöser **Hoher Verbrauch**: ein Tag liegt über Ihrem Limit, einmal pro Tag und Energieart.
+- Aktion **FortisBC-Verbrauch aktualisieren**: liest sofort; Ausgaben gas_kwh, electricity_kwh, date.
+- Widget **FortisBC-Verbrauch**: Live-Kacheln für Gas und Strom, Datum der letzten Ablesung, Aktualisieren-Schaltfläche.
+
+## Wissenswert
+
+Diese Integration nutzt das FortisBC-Onlineportal (nur Cloud, Kanada). FortisBC bietet keine dokumentierte öffentliche API: Ändert sich das Portal, können Ablesungen bis zu einem Update fehlschlagen. Es wird nichts auf die Festplatte geschrieben.
