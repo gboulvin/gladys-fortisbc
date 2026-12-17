@@ -1,21 +1,26 @@
 # FortisBC
 
-Integración de FortisBC para Gladys Assistant.
+Consumo de gas natural y electricidad de su cuenta FortisBC (Columbia Británica).
 
 ## Instalación
 
-1. En Gladys, abra **Integraciones** y luego la tienda de integraciones externas.
-2. Busque **FortisBC** y haga clic en **Instalar**.
-3. Espere a que el contenedor arranque: la integración aparece en la lista.
+En Gladys, abra **Integraciones**, luego la tienda de integraciones externas, busque **FortisBC** y haga clic en **Instalar**. Espere a que arranque el contenedor.
 
 ## Configuración
 
-Abra la pestaña **Configuración** de la integración y rellene los campos solicitados. Cada campo se explica directamente en la pantalla. Guarde: la integración se conecta y muestra su estado.
+Abra la pestaña **Configuración** e introduzca el correo y la contraseña de su cuenta FortisBC, y su número de cuenta (figura en la factura). La contraseña se guarda como secreto y nunca se registra. **Probar la conexión** lo comprueba. FortisBC publica el consumo una vez al día, por lo que el intervalo por defecto es de una hora. Fije un límite diario en kWh para activar el disparador _Consumo alto_ (0 lo desactiva).
 
-## Uso
+## Dispositivos
 
-Los dispositivos encontrados por la integración aparecen en Gladys. Puede añadirlos a sus paneles y usarlos en sus escenas.
+Se crean dos dispositivos: **FortisBC gas natural** y **FortisBC electricidad**. Cada uno ofrece el consumo diario (kWh; el gas se convierte desde gigajulios) y el coste diario (CAD).
 
-## Ayuda
+## Escenas y paneles
 
-¿Una pregunta o un problema? Pregunte en el [foro de la comunidad Gladys](https://community.gladysassistant.com) o abra un issue en el [repositorio de GitHub](https://github.com/gboulvin/gladys-fortisbc/issues).
+- Disparador **Nueva lectura de consumo**: FortisBC publicó un nuevo día (filtro por energía). Variables: fuel, date, consumption_kwh, cost.
+- Disparador **Consumo alto**: un día supera su límite, una vez al día y por energía.
+- Acción **Actualizar consumo FortisBC**: lee ahora; salidas gas_kwh, electricity_kwh, date.
+- Widget **Consumo FortisBC**: teselas de gas y electricidad en directo, fecha de la última lectura, botón de actualización.
+
+## Conviene saber
+
+Esta integración usa el portal en línea de FortisBC (solo nube, Canadá). FortisBC no ofrece una API pública documentada: si el portal cambia, las lecturas pueden fallar hasta una actualización. No se escribe nada en disco.

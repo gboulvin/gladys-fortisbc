@@ -1,0 +1,17 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 534" width="800" height="534">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#00467f"/>
+      <stop offset="1" stop-color="#0079c1"/>
+    </linearGradient>
+  </defs>
+  <rect width="800" height="534" fill="url(#bg)"/>
+  <circle cx="650" cy="90" r="160" fill="#ffffff" fill-opacity="0.06"/>
+  <!-- flame -->
+  <path d="M250 150 C300 210 340 240 340 300 C340 345 305 375 260 375 C215 375 180 345 180 300 C180 262 205 245 222 215 C232 260 252 255 250 150 Z" fill="#f7941d"/>
+  <path d="M262 265 C290 295 305 310 305 330 C305 352 285 365 263 365 C241 365 222 352 222 330 C222 312 240 302 247 285 C252 300 262 298 262 265 Z" fill="#ffd54a"/>
+  <!-- lightning bolt -->
+  <path d="M520 130 L430 275 L490 275 L465 395 L575 240 L510 240 Z" fill="#ffd54a" stroke="#ffffff" stroke-width="6" stroke-linejoin="round"/>
+  <text x="400" y="460" text-anchor="middle" font-family="DejaVu Sans, Arial, sans-serif" font-size="76" font-weight="bold" fill="#ffffff">FortisBC</text>
+  <text x="400" y="505" text-anchor="middle" font-family="DejaVu Sans, Arial, sans-serif" font-size="26" fill="#cfe6f7">Gas · Electricity · British Columbia</text>
+</svg>

@@ -1,21 +1,26 @@
 # FortisBC
 
-Intégration FortisBC pour Gladys Assistant.
+Consommation de gaz naturel et d'électricité de votre compte FortisBC (Colombie-Britannique).
 
 ## Installation
 
-1. Dans Gladys, ouvrez **Intégrations**, puis le store des intégrations externes.
-2. Cherchez **FortisBC** et cliquez sur **Installer**.
-3. Attendez que le conteneur démarre : l'intégration apparaît dans la liste.
+Dans Gladys, ouvrez **Intégrations**, puis le store d'intégrations externes, cherchez **FortisBC** et cliquez sur **Installer**. Attendez le démarrage du conteneur.
 
 ## Configuration
 
-Ouvrez l'onglet **Configuration** de l'intégration et remplissez les champs demandés. Chaque champ est expliqué directement à l'écran. Enregistrez : l'intégration se connecte et affiche son état.
+Ouvrez l'onglet **Configuration** et renseignez l'e-mail et le mot de passe de votre compte FortisBC (Mon compte), ainsi que votre numéro de compte (indiqué sur la facture). Le mot de passe est stocké comme un secret et jamais journalisé. Le bouton **Tester la connexion** vérifie le tout. FortisBC publie la consommation une fois par jour : l'intervalle par défaut est d'une heure. Fixez une limite quotidienne en kWh pour activer le déclencheur _Forte consommation_ (0 le désactive).
 
-## Utilisation
+## Appareils
 
-Les appareils trouvés par l'intégration apparaissent dans Gladys. Vous pouvez les ajouter à vos tableaux de bord et les utiliser dans vos scènes.
+Deux appareils sont créés : **FortisBC gaz naturel** et **FortisBC électricité**. Chacun porte la consommation quotidienne (kWh ; le gaz est converti depuis les gigajoules) et le coût quotidien (CAD).
 
-## Aide
+## Scènes et tableaux de bord
 
-Une question ou un problème ? Posez-la sur le [forum de la communauté Gladys](https://community.gladysassistant.com) ou ouvrez une issue sur le [dépôt GitHub](https://github.com/gboulvin/gladys-fortisbc/issues).
+- Déclencheur **Nouveau relevé de consommation** : FortisBC a publié un nouveau jour (filtre par énergie). Variables : fuel, date, consumption_kwh, cost.
+- Déclencheur **Forte consommation** : un jour dépasse votre limite, une fois par jour et par énergie.
+- Action **Actualiser la consommation FortisBC** : lit tout de suite ; sorties gas_kwh, electricity_kwh, date.
+- Widget **Consommation FortisBC** : tuiles gaz et électricité en direct, date du dernier relevé, bouton d'actualisation.
+
+## Bon à savoir
+
+Cette intégration utilise le portail en ligne de FortisBC (cloud uniquement, Canada). FortisBC ne propose pas d'API publique documentée : si le portail change, les lectures peuvent échouer jusqu'à une mise à jour. Rien n'est écrit sur le disque.

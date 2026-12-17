@@ -3,177 +3,397 @@
   "type": "device",
   "name": "FortisBC",
   "description": {
-    "en": "Électricité et gaz (Colombie-Britannique)",
-    "fr": "Intégration FortisBC pour Gladys Assistant.",
-    "de": "FortisBC-Integration für Gladys Assistant.",
-    "es": "Integración de FortisBC para Gladys Assistant."
+    "en": "Natural gas and electricity usage from your FortisBC account (BC)",
+    "fr": "Consommation de gaz et d'électricité de votre compte FortisBC (C.-B.)",
+    "de": "Gas- und Stromverbrauch Ihres FortisBC-Kontos (British Columbia)",
+    "es": "Consumo de gas y electricidad de su cuenta FortisBC (Columbia Británica)"
   },
   "version": "1.0.0",
   "docker_image": "ghcr.io/gboulvin/gladys-fortisbc:1.0.0",
-  "gladys_version": ">=5.1.0",
+  "gladys_version": ">=5.3.0",
   "cover_image": "https://raw.githubusercontent.com/gboulvin/gladys-fortisbc/main/cover.png",
   "categories": ["energy"],
-  "transports": ["local", "cloud"],
+  "transports": ["cloud"],
   "config_schema": [
     {
       "key": "intro",
       "type": "section",
-      "label": { "en": "Getting started", "fr": "Pour commencer" },
+      "label": {
+        "en": "Getting started",
+        "fr": "Pour commencer",
+        "de": "Erste Schritte",
+        "es": "Primeros pasos"
+      },
       "description": {
-        "en": "The demo weather station reads real data from the free Open-Meteo API: pick the coordinates to observe. No account, no API key.",
-        "fr": "La station météo de démonstration lit de vraies données via l'API gratuite Open-Meteo : choisissez les coordonnées à observer. Pas de compte, pas de clé d'API."
+        "en": "Enter the email and password of your FortisBC My Account and your account number. Usage is read once a day by FortisBC: a short refresh interval brings nothing new.",
+        "fr": "Saisissez l'e-mail et le mot de passe de votre compte FortisBC (Mon compte) et votre numéro de compte. FortisBC publie la consommation une fois par jour : un intervalle court n'apporte rien.",
+        "de": "Geben Sie E-Mail und Passwort Ihres FortisBC-Kontos und Ihre Kontonummer ein. FortisBC veröffentlicht den Verbrauch einmal täglich: ein kurzes Intervall bringt nichts Neues.",
+        "es": "Introduzca el correo y la contraseña de su cuenta FortisBC y su número de cuenta. FortisBC publica el consumo una vez al día: un intervalo corto no aporta nada."
       },
       "links": [
         {
-          "url": "https://open-meteo.com/en/docs",
-          "label": { "en": "Open-Meteo documentation", "fr": "Documentation Open-Meteo" }
+          "url": "https://www.fortisbc.com/",
+          "label": {
+            "en": "FortisBC website",
+            "fr": "Site de FortisBC",
+            "de": "FortisBC-Website",
+            "es": "Sitio de FortisBC"
+          }
         }
       ]
     },
     {
-      "key": "latitude",
-      "type": "number",
-      "label": { "en": "Latitude", "fr": "Latitude" },
-      "description": {
-        "en": "Latitude used for the demo weather sensor.",
-        "fr": "Latitude utilisée par le capteur météo de démonstration."
+      "key": "email",
+      "type": "string",
+      "label": {
+        "en": "Email",
+        "fr": "E-mail",
+        "de": "E-Mail",
+        "es": "Correo electrónico"
       },
-      "placeholder": { "en": "e.g. 48.8566", "fr": "ex. 48.8566" },
-      "required": true,
-      "default": 48.8566,
-      "min": -90,
-      "max": 90
+      "placeholder": {
+        "en": "you@example.com",
+        "fr": "vous@exemple.com",
+        "de": "sie@beispiel.de",
+        "es": "usted@ejemplo.com"
+      },
+      "required": true
     },
     {
-      "key": "longitude",
-      "type": "number",
-      "label": { "en": "Longitude", "fr": "Longitude" },
-      "description": {
-        "en": "Longitude used for the demo weather sensor.",
-        "fr": "Longitude utilisée par le capteur météo de démonstration."
+      "key": "password",
+      "type": "secret",
+      "label": {
+        "en": "Password",
+        "fr": "Mot de passe",
+        "de": "Passwort",
+        "es": "Contraseña"
       },
-      "placeholder": { "en": "e.g. 2.3522", "fr": "ex. 2.3522" },
-      "required": true,
-      "default": 2.3522,
-      "min": -180,
-      "max": 180
+      "required": true
     },
     {
-      "key": "unit",
-      "type": "select",
-      "label": { "en": "Temperature unit", "fr": "Unité de température" },
-      "required": false,
-      "default": "celsius",
-      "options": [
-        { "value": "celsius", "label": { "en": "Celsius", "fr": "Celsius" } },
-        { "value": "fahrenheit", "label": { "en": "Fahrenheit", "fr": "Fahrenheit" } }
-      ]
+      "key": "account_number",
+      "type": "string",
+      "label": {
+        "en": "Account number",
+        "fr": "Numéro de compte",
+        "de": "Kontonummer",
+        "es": "Número de cuenta"
+      },
+      "description": {
+        "en": "Printed on your FortisBC bill.",
+        "fr": "Indiqué sur votre facture FortisBC.",
+        "de": "Auf Ihrer FortisBC-Rechnung angegeben.",
+        "es": "Indicado en su factura de FortisBC."
+      },
+      "placeholder": {
+        "en": "e.g. 123456789",
+        "fr": "ex. 123456789",
+        "de": "z. B. 123456789",
+        "es": "p. ej. 123456789"
+      },
+      "required": true
     },
     {
       "key": "poll_frequency",
       "type": "number",
-      "label": { "en": "Refresh interval (s)", "fr": "Intervalle de rafraîchissement (s)" },
+      "label": {
+        "en": "Refresh interval (s)",
+        "fr": "Intervalle de rafraîchissement (s)",
+        "de": "Aktualisierungsintervall (s)",
+        "es": "Intervalo de actualización (s)"
+      },
       "description": {
-        "en": "How often sensors are polled, in seconds (one minute minimum).",
-        "fr": "Fréquence d'interrogation des capteurs, en secondes (une minute minimum)."
+        "en": "How often the portal is read, in seconds (one minute minimum).",
+        "fr": "Fréquence de lecture du portail, en secondes (une minute minimum).",
+        "de": "Wie oft das Portal gelesen wird, in Sekunden (mindestens eine Minute).",
+        "es": "Frecuencia de lectura del portal, en segundos (mínimo un minuto)."
       },
       "required": false,
-      "default": 300,
+      "default": 3600,
       "min": 60,
-      "max": 3600
+      "max": 86400
+    },
+    {
+      "key": "alert_threshold_kwh",
+      "type": "number",
+      "label": {
+        "en": "High consumption alert (kWh/day)",
+        "fr": "Alerte de forte consommation (kWh/jour)",
+        "de": "Warnung bei hohem Verbrauch (kWh/Tag)",
+        "es": "Alerta de consumo alto (kWh/día)"
+      },
+      "description": {
+        "en": "The “High consumption” trigger fires above this daily value. 0 disables it.",
+        "fr": "Le déclencheur « Forte consommation » se déclenche au-dessus de cette valeur quotidienne. 0 le désactive.",
+        "de": "Der Auslöser „Hoher Verbrauch“ feuert über diesem Tageswert. 0 deaktiviert ihn.",
+        "es": "El disparador «Consumo alto» se activa por encima de este valor diario. 0 lo desactiva."
+      },
+      "required": false,
+      "default": 0,
+      "min": 0,
+      "max": 100000
     }
   ],
   "actions": [
     {
-      "key": "test_weather",
-      "label": { "en": "Test the weather provider", "fr": "Tester le fournisseur météo" },
-      "timeout_seconds": 30
-    },
-    {
-      "key": "identify",
-      "label": { "en": "Identify a device", "fr": "Identifier un appareil" },
-      "fields": [
-        {
-          "key": "device",
-          "type": "select",
-          "source": "devices",
-          "label": { "en": "Device", "fr": "Appareil" },
-          "required": true
-        }
-      ]
+      "key": "test_connection",
+      "label": {
+        "en": "Test the connection",
+        "fr": "Tester la connexion",
+        "de": "Verbindung testen",
+        "es": "Probar la conexión"
+      },
+      "timeout_seconds": 60
     }
   ],
   "scene_triggers": [
     {
-      "key": "motion_detected",
-      "label": { "en": "Motion detected", "fr": "Mouvement détecté" },
+      "key": "new_reading",
+      "label": {
+        "en": "New usage reading",
+        "fr": "Nouveau relevé de consommation",
+        "de": "Neue Verbrauchsablesung",
+        "es": "Nueva lectura de consumo"
+      },
       "description": {
-        "en": "A demo motion sensor saw a person or an animal move.",
-        "fr": "Un détecteur de démonstration a vu bouger une personne ou un animal."
+        "en": "FortisBC published the usage of a new day.",
+        "fr": "FortisBC a publié la consommation d'un nouveau jour.",
+        "de": "FortisBC hat den Verbrauch eines neuen Tages veröffentlicht.",
+        "es": "FortisBC publicó el consumo de un nuevo día."
       },
       "fields": [
         {
-          "key": "device",
+          "key": "fuel",
           "type": "select",
-          "source": "devices",
-          "label": { "en": "Sensor", "fr": "Détecteur" }
-        },
-        {
-          "key": "target",
-          "type": "multi_select",
-          "label": { "en": "What moved", "fr": "Ce qui a bougé" },
+          "label": {
+            "en": "Fuel",
+            "fr": "Énergie",
+            "de": "Energieart",
+            "es": "Energía"
+          },
           "options": [
-            { "value": "person", "label": { "en": "Person", "fr": "Personne" } },
-            { "value": "animal", "label": { "en": "Animal", "fr": "Animal" } }
+            {
+              "value": "gas",
+              "label": {
+                "en": "Natural gas",
+                "fr": "Gaz naturel",
+                "de": "Erdgas",
+                "es": "Gas natural"
+              }
+            },
+            {
+              "value": "electricity",
+              "label": {
+                "en": "Electricity",
+                "fr": "Électricité",
+                "de": "Strom",
+                "es": "Electricidad"
+              }
+            }
           ]
         }
       ],
       "variables": [
         {
-          "key": "target",
+          "key": "fuel",
           "type": "string",
-          "label": { "en": "What moved", "fr": "Ce qui a bougé" }
+          "label": {
+            "en": "Fuel",
+            "fr": "Énergie",
+            "de": "Energieart",
+            "es": "Energía"
+          }
+        },
+        {
+          "key": "date",
+          "type": "string",
+          "label": {
+            "en": "Reading date",
+            "fr": "Date du relevé",
+            "de": "Datum der Ablesung",
+            "es": "Fecha de la lectura"
+          }
+        },
+        {
+          "key": "consumption_kwh",
+          "type": "number",
+          "label": {
+            "en": "Consumption (kWh)",
+            "fr": "Consommation (kWh)",
+            "de": "Verbrauch (kWh)",
+            "es": "Consumo (kWh)"
+          }
+        },
+        {
+          "key": "cost",
+          "type": "number",
+          "label": {
+            "en": "Cost (CAD)",
+            "fr": "Coût (CAD)",
+            "de": "Kosten (CAD)",
+            "es": "Coste (CAD)"
+          }
+        }
+      ]
+    },
+    {
+      "key": "high_consumption",
+      "label": {
+        "en": "High consumption",
+        "fr": "Forte consommation",
+        "de": "Hoher Verbrauch",
+        "es": "Consumo alto"
+      },
+      "description": {
+        "en": "A day's usage is above the alert threshold of the configuration.",
+        "fr": "La consommation d'un jour dépasse le seuil d'alerte de la configuration.",
+        "de": "Der Tagesverbrauch liegt über der konfigurierten Warnschwelle.",
+        "es": "El consumo de un día supera el umbral de alerta de la configuración."
+      },
+      "fields": [
+        {
+          "key": "fuel",
+          "type": "select",
+          "label": {
+            "en": "Fuel",
+            "fr": "Énergie",
+            "de": "Energieart",
+            "es": "Energía"
+          },
+          "options": [
+            {
+              "value": "gas",
+              "label": {
+                "en": "Natural gas",
+                "fr": "Gaz naturel",
+                "de": "Erdgas",
+                "es": "Gas natural"
+              }
+            },
+            {
+              "value": "electricity",
+              "label": {
+                "en": "Electricity",
+                "fr": "Électricité",
+                "de": "Strom",
+                "es": "Electricidad"
+              }
+            }
+          ]
+        }
+      ],
+      "variables": [
+        {
+          "key": "fuel",
+          "type": "string",
+          "label": {
+            "en": "Fuel",
+            "fr": "Énergie",
+            "de": "Energieart",
+            "es": "Energía"
+          }
+        },
+        {
+          "key": "date",
+          "type": "string",
+          "label": {
+            "en": "Reading date",
+            "fr": "Date du relevé",
+            "de": "Datum der Ablesung",
+            "es": "Fecha de la lectura"
+          }
+        },
+        {
+          "key": "consumption_kwh",
+          "type": "number",
+          "label": {
+            "en": "Consumption (kWh)",
+            "fr": "Consommation (kWh)",
+            "de": "Verbrauch (kWh)",
+            "es": "Consumo (kWh)"
+          }
+        },
+        {
+          "key": "cost",
+          "type": "number",
+          "label": {
+            "en": "Cost (CAD)",
+            "fr": "Coût (CAD)",
+            "de": "Kosten (CAD)",
+            "es": "Coste (CAD)"
+          }
         }
       ]
     }
   ],
   "scene_actions": [
     {
-      "key": "identify_device",
-      "label": { "en": "Identify a device", "fr": "Identifier un appareil" },
-      "description": {
-        "en": "Make a device signal itself (the demo light blinks).",
-        "fr": "Fait se signaler un appareil (la lampe de démonstration clignote)."
+      "key": "refresh_usage",
+      "label": {
+        "en": "Refresh FortisBC usage",
+        "fr": "Actualiser la consommation FortisBC",
+        "de": "FortisBC-Verbrauch aktualisieren",
+        "es": "Actualizar consumo FortisBC"
       },
-      "timeout_seconds": 15,
-      "fields": [
-        {
-          "key": "device",
-          "type": "select",
-          "source": "devices",
-          "label": { "en": "Device", "fr": "Appareil" },
-          "required": true
-        }
-      ],
+      "description": {
+        "en": "Read the latest usage from FortisBC now.",
+        "fr": "Lit tout de suite la dernière consommation chez FortisBC.",
+        "de": "Liest sofort den neuesten Verbrauch von FortisBC.",
+        "es": "Lee ahora el último consumo de FortisBC."
+      },
+      "timeout_seconds": 60,
       "outputs": [
         {
-          "key": "signalled",
-          "type": "boolean",
-          "label": { "en": "Device signalled", "fr": "Appareil signalé" }
+          "key": "gas_kwh",
+          "type": "number",
+          "label": {
+            "en": "Gas (kWh)",
+            "fr": "Gaz (kWh)",
+            "de": "Gas (kWh)",
+            "es": "Gas (kWh)"
+          }
+        },
+        {
+          "key": "electricity_kwh",
+          "type": "number",
+          "label": {
+            "en": "Electricity (kWh)",
+            "fr": "Électricité (kWh)",
+            "de": "Strom (kWh)",
+            "es": "Electricidad (kWh)"
+          }
+        },
+        {
+          "key": "date",
+          "type": "string",
+          "label": {
+            "en": "Reading date",
+            "fr": "Date du relevé",
+            "de": "Datum der Ablesung",
+            "es": "Fecha de la lectura"
+          }
         }
       ]
     }
   ],
   "widgets": [
     {
-      "key": "demo_status",
-      "label": { "en": "Demo status", "fr": "État de la démo" },
-      "description": {
-        "en": "Live temperature and plug power, plug connection and observed location.",
-        "fr": "Température et puissance en direct, connexion de la prise, position observée."
+      "key": "energy_status",
+      "label": {
+        "en": "FortisBC usage",
+        "fr": "Consommation FortisBC",
+        "de": "FortisBC-Verbrauch",
+        "es": "Consumo FortisBC"
       },
-      "icon": "activity",
-      "action_timeout_seconds": 15
+      "description": {
+        "en": "Latest daily gas and electricity usage, with a refresh button.",
+        "fr": "Dernière consommation quotidienne de gaz et d'électricité, avec bouton d'actualisation.",
+        "de": "Letzter Tagesverbrauch an Gas und Strom, mit Aktualisieren-Schaltfläche.",
+        "es": "Último consumo diario de gas y electricidad, con botón de actualización."
+      },
+      "icon": "flame",
+      "action_timeout_seconds": 60
     }
-  ]
+  ],
+  "countries": ["CA"]
 }

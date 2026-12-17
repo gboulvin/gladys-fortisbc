@@ -1,21 +1,26 @@
 # FortisBC
 
-Électricité et gaz (Colombie-Britannique)
+Natural gas and electricity usage from your FortisBC account (British Columbia).
 
 ## Installation
 
-1. In Gladys, open **Integrations**, then the external integrations store.
-2. Search for **FortisBC** and click **Install**.
-3. Wait for the container to start: the integration shows up in the list.
+In Gladys, open **Integrations**, then the external integrations store, search for **FortisBC** and click **Install**. Wait for the container to start.
 
 ## Configuration
 
-Open the **Configuration** tab of the integration and fill in the requested fields. Each field is explained on the screen. Save: the integration connects and shows its status.
+Open the **Configuration** tab and fill in the email and password of your FortisBC My Account, and your account number (printed on the bill). The password is stored as a secret and never logged. Use **Test the connection** to check them. FortisBC publishes usage once a day, so the default refresh interval is one hour. Set a daily kWh limit to enable the _High consumption_ trigger (0 disables it).
 
-## Usage
+## Devices
 
-The devices found by the integration show up in Gladys. You can add them to your dashboards and use them in your scenes.
+Two devices are created: **FortisBC natural gas** and **FortisBC electricity**. Each has the daily consumption (kWh; gas is converted from gigajoules) and the daily cost (CAD).
 
-## Help
+## Scenes and dashboards
 
-A question or a problem? Ask on the [Gladys community forum](https://community.gladysassistant.com) or open an issue on the [GitHub repository](https://github.com/gboulvin/gladys-fortisbc/issues).
+- Trigger **New usage reading**: FortisBC published a new day (filter by fuel). Variables: fuel, date, consumption_kwh, cost.
+- Trigger **High consumption**: a day is above your limit, once per day and fuel.
+- Action **Refresh FortisBC usage**: reads now; outputs gas_kwh, electricity_kwh, date.
+- Widget **FortisBC usage**: live gas and electricity tiles, last reading date, a refresh button.
+
+## Good to know
+
+This integration uses the FortisBC online portal (cloud only, Canada). FortisBC offers no documented public API: if the portal changes, readings may fail until the integration is updated. Nothing is stored on disk.
