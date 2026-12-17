@@ -10,6 +10,8 @@ the notes of the version's GitHub Release.
 
 ## [Unreleased]
 
+## [1.1.0] - 2026-12-17
+
 ### Added
 
 - FortisBC gas and electricity devices (daily consumption in kWh and cost), read from the FortisBC portal (cloud, Canada).
@@ -24,4 +26,5 @@ the notes of the version's GitHub Release.
 
 - The template's demo devices, weather provider, scene entries and tests.
 
-[Unreleased]: https://github.com/gboulvin/gladys-fortisbc/commits/main
+[Unreleased]: https://github.com/gboulvin/gladys-fortisbc/compare/v1.1.0...HEAD
+[1.1.0]: https://github.com/gboulvin/gladys-fortisbc/releases/tag/v1.1.0
